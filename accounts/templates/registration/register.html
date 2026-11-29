@@ -1,9 +1,20 @@
 {% extends "learning_logs/base.html" %}
 
+{% block page_header %}
+    <div class="topic-heading">
+        <div>
+            <span class="eyebrow">Get started</span>
+            <h1>Create an account</h1>
+        </div>
+    </div>
+{% endblock page_header %}
+
 {% block content %}
-    <form action="{% url 'accounts:register' %}" method="post">
-        {% csrf_token %}
-        {{ form.as_div }}
-        <button name="submit">Register</button>
-    </form>
+    <div class="auth-card">
+        <form action="{% url 'accounts:register' %}" method="post">
+            {% csrf_token %}
+            {{ form.as_div }}
+            <button class="btn btn-primary" name="submit">Create account</button>
+        </form>
+    </div>
 {% endblock content %}

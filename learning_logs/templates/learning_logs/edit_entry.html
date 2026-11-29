@@ -1,15 +1,19 @@
 {% extends "learning_logs/base.html" %}
 
+{% block page_header %}
+  <div class="topic-heading">
+    <div>
+      <span class="eyebrow">{{ entry.topic.text }}</span>
+      <h1>Edit entry</h1>
+    </div>
+  </div>
+{% endblock page_header %}
+
 {% block content %}
-
-    <p><a href="{% url 'learning_logs:topic' topic.id %}">{{ topic.text }}</a></p>
-
-  <p>Edit entry:</p>
-
   <form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
     {% csrf_token %}
     {{ form.as_div }}
-    <button name="submit">Save changes</button>
+    <button class="btn btn-primary" name="submit">Save changes</button>
+    <a class="btn btn-link" href="{% url 'learning_logs:topic' entry.topic.id %}">Cancel</a>
   </form>
-
 {% endblock content %}

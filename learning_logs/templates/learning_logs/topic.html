@@ -1,21 +1,46 @@
 {% extends 'learning_logs/base.html' %}
 
-{% block content %}
-    <p>Topic: {{ topic.text }} </p>
+{% block page_header %}
+    <div class="topic-heading">
+        <div>
+            <span class="eyebrow">Topic</span>
+            <h1>{{ topic.text }}</h1>
+        </div>
+        <a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">
+            <span aria-hidden="true">+</span> Add entry
+        </a>
+    </div>
+{% endblock page_header %}
 
-    <p>Entries:</p> 
-    <p>
-        <a href="{% url 'learning_logs:new_entry' topic.id %}">Add a new entry</a>
-    <p> 
-    <ul> 
+{% block content %}
+    <div class="entries-section">
+        <div class="section-heading">
+            <h2>Entries</h2>
+            <span>{{ entries|length }} {% if entries|length == 1 %}entry{% else %}entries{% endif %}</span>
+        </div>
+
         {% for entry in entries %}
-        <li>
-            <p>{{entry.date_added|date:"M d, Y H:i"}}</p>
-            <p>{{entry.text|linebreaks}}</p>
-            <p><a href="{% url 'learning_logs:edit_entry' entry.id %}">Edit entry</a></p>
-        </li>
+            <article class="entry-card">
+                <div class="entry-meta">
+                    <time datetime="{{ entry.date_added|date:'c' }}">
+                        {{ entry.date_added|date:"M d, Y" }}
+                        <span>{{ entry.date_added|date:"H:i" }}</span>
+                    </time>
+                    <a class="entry-edit" href="{% url 'learning_logs:edit_entry' entry.id %}">
+                        Edit
+                    </a>
+                </div>
+                <div class="entry-text">{{ entry.text|linebreaks }}</div>
+            </article>
         {% empty %}
-        <li>No entries have been added yet.</li>
+            <div class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">+</div>
+                <h2>No entries yet</h2>
+                <p>Capture what you learned from this topic.</p>
+                <a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">
+                    Add your first entry
+                </a>
+            </div>
         {% endfor %}
-    </ul>
+    </div>
 {% endblock content %}

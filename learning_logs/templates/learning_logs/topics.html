@@ -1,16 +1,33 @@
 {% extends 'learning_logs/base.html' %}
 
-{% block content %}
-    <p> Topics </p>
+{% block page_header %}
+    <div class="topic-heading">
+        <div>
+            <span class="eyebrow">Library</span>
+            <h1>Topics</h1>
+        </div>
+        <a class="btn btn-primary" href="{% url 'learning_logs:new_topic' %}">
+            <span aria-hidden="true">+</span> Add topic
+        </a>
+    </div>
+{% endblock page_header %}
 
-    <ul>
-        {% for topic in topics %}
-        <li>
-            <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic.text }}</a>
-        </li>
-        {% empty %}
-        <li>No topics have been added yet.</li>
-        {% endfor %}
-    </ul>
-    <a href="{% url 'learning_logs:new_topic' %}">Add a new topic</a>
+{% block content %}
+    <div class="topic-grid">
+    {% for topic in topics %}
+        <a class="topic-card" href="{% url 'learning_logs:topic' topic.id %}">
+            <span class="topic-card-title">{{ topic.text }}</span>
+            <span class="topic-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    {% empty %}
+        <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">+</div>
+            <h2>No topics yet</h2>
+            <p>Create a topic to start your learning log.</p>
+            <a class="btn btn-primary" href="{% url 'learning_logs:new_topic' %}">
+                Add your first topic
+            </a>
+        </div>
+    {% endfor %}
+    </div>
 {% endblock content %}

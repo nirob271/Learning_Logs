@@ -1,13 +1,19 @@
 {% extends "learning_logs/base.html" %}
 
+{% block page_header %}
+  <div class="topic-heading">
+    <div>
+      <span class="eyebrow">New topic</span>
+      <h1>Add a topic</h1>
+    </div>
+  </div>
+{% endblock page_header %}
+
 {% block content %}
-
-  <p>Add a new topic:</p>
-
   <form action="{% url 'learning_logs:new_topic' %}" method="post">
     {% csrf_token %}
     {{ form.as_div }}
-    <button name="submit">Add topic</button>
+    <button class="btn btn-primary" name="submit">Add topic</button>
+    <a class="btn btn-link" href="{% url 'learning_logs:topics' %}">Cancel</a>
   </form>
-
 {% endblock content %}
